@@ -79,9 +79,6 @@ footer{position:relative;z-index:1;text-align:center;padding:44px 20px 108px;col
 footer .name{font-family:var(--script);font-size:2.2rem;color:var(--accent)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
 .reveal.in{opacity:1;transform:none}
-#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;display:flex;align-items:center;gap:8px;border:1px solid var(--gold);background:var(--surface);backdrop-filter:blur(8px);color:var(--text);font:700 .85rem var(--sans);padding:11px 16px;border-radius:999px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.18)}
-#music.on span.ic{animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.25)}}
 @media (prefers-reduced-motion:reduce){#petals,.candle::before{display:none}.reveal{opacity:1;transform:none;transition:none}.polaroid{transition:none}}
 @media (max-width:760px){
   header{padding:56px 16px 54px;border-radius:0 0 24px 24px}
@@ -91,7 +88,6 @@ footer .name{font-family:var(--script);font-size:2.2rem;color:var(--accent)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .card{text-align:center}
   .polaroid{padding:7px 7px 20px}
-  #music{right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:420px){
   .wrap{padding:0 14px}
@@ -111,7 +107,7 @@ footer .name{font-family:var(--script);font-size:2.2rem;color:var(--accent)}
   <div class="dates">25 / 09 / 1951 <b> al </b> 05 / 12 / 2025</div>
   <!-- FOTO PRINCIPAL: archivo foto_principal.png (misma carpeta que este archivo) -->
   <div class="frame"><img src="foto-principal.jpg" alt="Foto principal" data-ph="Foto principal"></div>
-  <p class="hint">Toca la pantalla si aún no escuchas la música</p>
+  <p class="hint" id="music-status" role="status" aria-live="polite">Iniciando música...</p>
 </header>
 
 <div class="wrap">
@@ -179,11 +175,7 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
 
 
 <!-- MUSICA: archivo musica.mp3 (misma carpeta que este archivo) -->
-<audio id="bgm" src="Allin Willakuy Waqaychawanmi - ♪♫ Himno N° 93 ♪♫.mp3" loop preload="auto"></audio>
-<button id="music" type="button" aria-label="Activar música" aria-pressed="false">
-  <span class="ic" aria-hidden="true">♪</span>
-  <span class="label">Música</span>
-</button>
+<audio id="bgm" src="Allin Willakuy Waqaychawanmi - ♪♫ Himno N° 93 ♪♫.mp3" autoplay loop preload="auto" playsinline></audio>
 
 <script>
 (function(){
@@ -219,36 +211,18 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
   }
   closeViewer.addEventListener('click',function(){viewer.close();});
   viewer.addEventListener('click',function(e){if(e.target===viewer)viewer.close();});
-  // Musica: intenta sonar sola; si el navegador lo bloquea, empieza con el primer toque
-  var bgm=document.getElementById('bgm'), music=document.getElementById('music'); bgm.volume=.6;
-  var events=['pointerdown','touchend','click','keydown'], playing=false;
-  function setMusicState(on){
-    playing=on;
-    music.classList.toggle('on',on);
-    music.setAttribute('aria-pressed',on?'true':'false');
-    music.setAttribute('aria-label',on?'Pausar música':'Activar música');
-    music.querySelector('.label').textContent=on?'Pausar':'Música';
-  }
-  function start(){
-    if(playing) return;
-    var r=bgm.play();
-    if(r&&r.then){r.then(function(){
-      setMusicState(true);
-      events.forEach(function(e){document.removeEventListener(e,start);});
-      var h=document.querySelector('.hint'); if(h) h.style.display='none';
-    }).catch(function(){});}
-  }
-  music.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(playing){
-      bgm.pause();
-      setMusicState(false);
-    }else{
-      start();
-    }
+  // El navegador puede impedir audio audible hasta que el usuario interactue.
+  var bgm=document.getElementById('bgm'), status=document.getElementById('music-status');
+  bgm.volume=.6;
+  bgm.play().then(function(){
+    status.hidden=true;
+  }).catch(function(){
+    status.textContent='El navegador bloqueó la reproducción automática.';
   });
-  events.forEach(function(e){document.addEventListener(e,start);});
-  start();
+  bgm.addEventListener('error',function(){
+    status.hidden=false;
+    status.textContent='No se pudo cargar el archivo de música.';
+  });
 })();
 </script>
 </body>
