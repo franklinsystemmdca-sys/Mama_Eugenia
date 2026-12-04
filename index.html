@@ -50,6 +50,11 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.25rem,7vw,4.1rem);
 .frame{width:min(300px,72vw);aspect-ratio:4/5;margin:36px auto 0;padding:9px;border:1.5px solid rgba(201,160,99,.9);border-radius:999px 999px 20px 20px;box-shadow:0 0 0 7px rgba(255,250,243,.72),0 0 0 8px rgba(201,160,99,.35),0 24px 64px var(--glow);position:relative}
 .frame .ph,.frame img{width:100%;height:100%;border-radius:999px 999px 10px 10px;object-fit:cover}
 .hint{margin-top:34px;font-size:.9rem;color:var(--muted)}
+.listen-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding:12px 24px;border:1px solid var(--gold);border-radius:999px;background:rgba(255,252,246,.82);color:#5b2a3c;font:500 1rem var(--serif);cursor:pointer;box-shadow:0 6px 20px rgba(74,44,51,.1);transition:transform .2s,box-shadow .2s}
+.listen-button:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(74,44,51,.16)}
+.listen-button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.listen-button:disabled{opacity:.7;cursor:wait;transform:none}
+.listen-button[hidden],.hint[hidden]{display:none}
 .orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:6px auto 0;max-width:260px}
 .orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .orn::after{transform:scaleX(-1)}
@@ -107,7 +112,10 @@ footer .name{font-family:var(--script);font-size:2.2rem;color:var(--accent)}
   <div class="dates">25 / 09 / 1951 <b> al </b> 05 / 12 / 2025</div>
   <!-- FOTO PRINCIPAL: archivo foto_principal.png (misma carpeta que este archivo) -->
   <div class="frame"><img src="foto-principal.jpg" alt="Foto principal" data-ph="Foto principal"></div>
-  <p class="hint" id="music-status" role="status" aria-live="polite">Iniciando música...</p>
+  <button class="listen-button" id="music-start" type="button" aria-describedby="music-status">
+    <span aria-hidden="true">♪</span> Escuchar homenaje
+  </button>
+  <p class="hint" id="music-status" role="status" aria-live="polite">La música comenzará al tocar el botón.</p>
 </header>
 
 <div class="wrap">
@@ -175,7 +183,7 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
 
 
 <!-- MUSICA: archivo musica.mp3 (misma carpeta que este archivo) -->
-<audio id="bgm" src="Allin Willakuy Waqaychawanmi - ♪♫ Himno N° 93 ♪♫.mp3" autoplay loop preload="auto" playsinline></audio>
+<audio id="bgm" src="Allin Willakuy Waqaychawanmi - ♪♫ Himno N° 93 ♪♫.mp3" loop preload="auto" playsinline></audio>
 
 <script>
 (function(){
@@ -211,13 +219,19 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
   }
   closeViewer.addEventListener('click',function(){viewer.close();});
   viewer.addEventListener('click',function(e){if(e.target===viewer)viewer.close();});
-  // El navegador puede impedir audio audible hasta que el usuario interactue.
   var bgm=document.getElementById('bgm'), status=document.getElementById('music-status');
+  var musicStart=document.getElementById('music-start');
   bgm.volume=.6;
-  bgm.play().then(function(){
-    status.hidden=true;
-  }).catch(function(){
-    status.textContent='El navegador bloqueó la reproducción automática.';
+  musicStart.addEventListener('click',function(){
+    musicStart.disabled=true;
+    status.textContent='Iniciando música...';
+    bgm.play().then(function(){
+      musicStart.hidden=true;
+      status.hidden=true;
+    }).catch(function(){
+      musicStart.disabled=false;
+      status.textContent='No se pudo iniciar la música. Inténtalo nuevamente.';
+    });
   });
   bgm.addEventListener('error',function(){
     status.hidden=false;
