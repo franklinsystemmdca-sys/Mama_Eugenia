@@ -556,11 +556,10 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
             <textarea id="memoryText" name="message" maxlength="700" placeholder="Comparte unas palabras..." required></textarea>
           </label>
           <button class="primary-button" type="submit">Guardar mi recuerdo</button>
-          <p class="privacy-note">Nota: en esta versión, los mensajes se guardan solamente en el navegador y dispositivo donde se escriben. No se comparten automáticamente con otros familiares ni se envían a un servidor.</p>
+          <p class="privacy-note">Los recuerdos se guardan en un libro familiar en línea y podrán ser leídos por quienes visiten esta página. Evita incluir datos privados.</p>
         </form>
         <div class="memory-actions">
           <button class="subtle-button" id="exportMemories" type="button">Descargar mensajes</button>
-          <button class="subtle-button" id="clearMemories" type="button">Borrar mensajes de este dispositivo</button>
         </div>
         <div class="memory-list" id="memoryList" aria-live="polite">
           <p class="empty-state">Aún no hay mensajes. Puedes ser la primera persona en dejar uno.</p>
@@ -687,18 +686,14 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
         if (event.key === "ArrowRight") showPhoto(currentPhoto + 1);
       });
 
-      // Libro de recuerdos local. Para compartirlo entre dispositivos se necesita un backend.
-      const STORAGE_KEY = "recuerdos_eugenia_romero_huachaca";
+      // Libro de recuerdos compartido mediante Google Sheets + Google Apps Script.
+      // Reemplaza el texto de abajo por la URL de la aplicación web desplegada en Apps Script.
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1Ck_ypUa0-ajjZm65KV84vG-6gLQV3CF4j-BODoIU9uzvzxJ0PLD9mTkQrWdOhCA/exec";
       const memoryForm = document.getElementById("memoryForm");
       const memoryList = document.getElementById("memoryList");
+      const exportButton = document.getElementById("exportMemories");
       let memories = [];
-
-      try {
-        memories = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        if (!Array.isArray(memories)) memories = [];
-      } catch (error) {
-        memories = [];
-      }
+      let isSending = false;
 
       function renderMemories() {
         memoryList.replaceChildren();
@@ -713,38 +708,83 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
           const article = document.createElement("article");
           article.className = "memory-entry";
           const name = document.createElement("strong");
-          name.textContent = memory.name;
+          name.textContent = memory.name || "Familiar";
           const message = document.createElement("p");
-          message.textContent = memory.message;
+          message.textContent = memory.message || "";
           article.append(name, message);
           memoryList.appendChild(article);
         });
       }
 
-      memoryForm.addEventListener("submit", event => {
+      function loadSharedMemories() {
+        if (GOOGLE_SCRIPT_URL.startsWith("PEGA_AQUI")) {
+          memoryList.innerHTML = '<p class="empty-state">Falta configurar el enlace de Google Sheets para mostrar los recuerdos compartidos.</p>';
+          return Promise.resolve();
+        }
+        return new Promise((resolve) => {
+          const callbackName = "memoriesCallback_" + Date.now();
+          const script = document.createElement("script");
+          const timeout = setTimeout(() => finish(false), 12000);
+          function finish(ok) {
+            clearTimeout(timeout);
+            try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+            script.remove();
+            if (!ok) {
+              memoryList.innerHTML = '<p class="empty-state">No se pudieron cargar los recuerdos. Comprueba tu conexión e inténtalo de nuevo.</p>';
+            }
+            resolve();
+          }
+          window[callbackName] = (data) => {
+            if (data && data.ok && Array.isArray(data.memories)) {
+              memories = data.memories;
+              renderMemories();
+              finish(true);
+            } else finish(false);
+          };
+          script.onerror = () => finish(false);
+          script.src = GOOGLE_SCRIPT_URL + "?action=list&callback=" + callbackName + "&t=" + Date.now();
+          document.body.appendChild(script);
+        });
+      }
+
+      memoryForm.addEventListener("submit", async event => {
         event.preventDefault();
+        if (isSending) return;
+        if (GOOGLE_SCRIPT_URL.startsWith("PEGA_AQUI")) {
+          alert("Primero hay que configurar el enlace de Google Sheets en el archivo HTML.");
+          return;
+        }
         const name = document.getElementById("memoryName").value.trim();
         const message = document.getElementById("memoryText").value.trim();
         if (!name || !message) return;
-
-        memories.push({ name, message, date: new Date().toISOString() });
+        isSending = true;
+        const submitButton = memoryForm.querySelector('button[type="submit"]');
+        const originalLabel = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = "Enviando recuerdo...";
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
+          const body = new URLSearchParams({ action: "add", name, message });
+          // no-cors permite enviar el formulario a Apps Script desde una página estática.
+          await fetch(GOOGLE_SCRIPT_URL, { method: "POST", mode: "no-cors", body });
           memoryForm.reset();
-          renderMemories();
+          alert("Tu recuerdo fue enviado. Se actualizará el libro familiar en unos segundos.");
+          await new Promise(resolve => setTimeout(resolve, 1200));
+          await loadSharedMemories();
         } catch (error) {
-          alert("No se pudo guardar el mensaje en este navegador. Puedes intentar descargar los mensajes existentes.");
+          alert("No se pudo enviar el recuerdo. Comprueba tu conexión e inténtalo nuevamente.");
+        } finally {
+          isSending = false;
+          submitButton.disabled = false;
+          submitButton.textContent = originalLabel;
         }
       });
 
-      document.getElementById("exportMemories").addEventListener("click", () => {
+      exportButton.addEventListener("click", () => {
         if (memories.length === 0) {
           alert("Todavía no hay mensajes para descargar.");
           return;
         }
-        const content = memories.map(item =>
-          `${item.name}\n${item.message}\n`
-        ).join("\n------------------------------\n\n");
+        const content = memories.map(item => `${item.name}\n${item.message}\n`).join("\n------------------------------\n\n");
         const blob = new Blob(["Recuerdos para Eugenia Romero Huachaca\n\n" + content], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
@@ -754,16 +794,7 @@ Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
         URL.revokeObjectURL(url);
       });
 
-      document.getElementById("clearMemories").addEventListener("click", () => {
-        if (!memories.length) return;
-        if (confirm("¿Seguro que deseas borrar todos los mensajes guardados en este dispositivo?")) {
-          memories = [];
-          localStorage.removeItem(STORAGE_KEY);
-          renderMemories();
-        }
-      });
-
-      renderMemories();
+      loadSharedMemories();
     })();
   </script>
 </body>
