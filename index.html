@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>En memoria de Eugenia Romero Huachaca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#fdf6ec; --bg2:#f8dfe0; --surface:rgba(255,252,246,.88); --text:#4a2c33; --muted:#8a6870; --accent:#c2577a; --gold:#c9a063; --line:#f0d5d3; --ph:#f8e1e0; --glow:rgba(236,140,165,.38);
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --script:'Great Vibes','Brush Script MT',cursive;
+  --sans:'Lora',Georgia,'Times New Roman',serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1f1418; --bg2:#2e1b22; --surface:rgba(56,34,42,.78); --text:#fbeee8; --muted:#d2b3b9; --accent:#f0a3b9; --gold:#e8c496; --line:#4d3039; --ph:#3a232b; --glow:rgba(240,150,175,.3); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1f1418; --bg2:#2e1b22; --surface:rgba(56,34,42,.78); --text:#fbeee8; --muted:#d2b3b9; --accent:#f0a3b9; --gold:#e8c496; --line:#4d3039; --ph:#3a232b; --glow:rgba(240,150,175,.3); color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.75;overflow-x:hidden}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#petals i{position:absolute;bottom:-20px;border-radius:50% 0 50% 50%;background:var(--gold);opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.5}90%{opacity:.25}100%{transform:translateY(-110vh) rotate(360deg) translateX(40px);opacity:0}}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px}
+header{position:relative;z-index:1;text-align:center;padding:64px 20px 56px;color:#5b2a3c;background:radial-gradient(ellipse at 50% 24%,rgba(255,255,255,.65),transparent 60%),linear-gradient(165deg,#f4bfcc 0%,#f9d9d6 52%,#fdf0df 100%);border-radius:0 0 50% 50%/0 0 36px 36px;box-shadow:0 12px 40px rgba(194,87,122,.28)}
+header .script{color:#b8456b}
+header .dates{color:#7a4455}
+header .dates b{color:#c9a063}
+header .hint{color:#8a5b69}
+.script{font-family:var(--script);font-size:clamp(2rem,6vw,2.8rem);color:var(--accent);margin:0}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,7vw,3.4rem);line-height:1.08;margin:6px 0 12px;letter-spacing:.01em}
+.dates{font-family:var(--serif);font-size:1.4rem;color:var(--muted);letter-spacing:.06em}
+.dates b{color:var(--gold);font-weight:500;margin:0 8px}
+.ph{background:var(--ph);color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem;padding:12px}
+.frame{width:min(320px,78%);aspect-ratio:3/4;margin:34px auto 0;padding:10px;border:1.5px solid var(--gold);border-radius:999px 999px 18px 18px;box-shadow:0 0 0 8px var(--bg),0 0 0 9px var(--line),0 20px 60px var(--glow);position:relative}
+.frame .ph,.frame img{width:100%;height:100%;border-radius:999px 999px 10px 10px;object-fit:cover}
+.hint{margin-top:34px;font-size:.9rem;color:var(--muted)}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--gold);margin:6px auto 0;max-width:260px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
+section{padding:46px 0}
+h2{font-family:var(--serif);font-size:2.2rem;text-align:center;margin:0 0 4px;font-weight:600}
+.card{background:var(--surface);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:20px;padding:32px 28px;max-width:720px;margin:22px auto 0;font-size:1.1rem;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,4.5vw,2rem);line-height:1.4;color:var(--accent);max-width:700px;margin:0 auto;text-align:center}
+.quote::before,.quote::after{content:"";display:block;width:40px;height:1px;background:var(--gold);margin:18px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:26px}
+.polaroid{background:var(--surface);border:1px solid var(--line);padding:10px 10px 28px;border-radius:6px;box-shadow:0 8px 26px rgba(0,0,0,.12);transition:transform .35s}
+.polaroid:nth-child(odd){transform:rotate(-1.8deg)}
+.polaroid:nth-child(even){transform:rotate(1.6deg)}
+.polaroid:hover{transform:rotate(0) scale(1.03)}
+.polaroid .ph,.polaroid img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px;display:flex}
+img[data-ph]{cursor:zoom-in}
+img[data-ph]:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+dialog#photo-viewer{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:rgba(20,12,16,.9);align-items:center;justify-content:center}
+dialog#photo-viewer[open]{display:flex}
+dialog#photo-viewer::backdrop{background:rgba(20,12,16,.9)}
+#photo-viewer img{display:block;width:auto;height:auto;max-width:calc(100vw - 48px);max-height:calc(100vh - 48px);object-fit:contain}
+#photo-viewer button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));width:44px;height:44px;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font:inherit;font-size:1.6rem;line-height:1;cursor:pointer}
+.candle{display:block;margin:0 auto 6px;width:14px;height:44px;border-radius:3px;background:linear-gradient(90deg,#f6ead8,#e9d5b8);position:relative;margin-top:30px}
+.candle::before{content:"";position:absolute;left:50%;top:-22px;width:12px;height:22px;margin-left:-6px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb347 60%,transparent 72%);box-shadow:0 0 28px 10px rgba(255,180,80,.5);animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.1,1.18) rotate(2deg)}}
+.msg{max-width:620px;margin:16px auto 0;text-align:center;color:var(--muted);font-size:1.08rem}
+footer{position:relative;z-index:1;text-align:center;padding:30px 20px 90px;color:var(--muted)}
+footer .name{font-family:var(--script);font-size:2.2rem;color:var(--accent)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;display:flex;align-items:center;gap:8px;border:1px solid var(--gold);background:var(--surface);backdrop-filter:blur(8px);color:var(--text);font:700 .85rem var(--sans);padding:11px 16px;border-radius:999px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#music.on span.ic{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.25)}}
+@media (prefers-reduced-motion:reduce){#petals,.candle::before{display:none}.reveal{opacity:1;transform:none;transition:none}.polaroid{transition:none}}
+</style>
+</head>
+<body>
+<div id="petals" aria-hidden="true"></div>
+<header>
+  <p class="script">En memoria de</p>
+  <h1>Eugenia Romero Huachaca</h1>
+  <div class="dates">25 · 09 · 1951 <b>✦</b> 05 · 12 · 2025</div>
+  <!-- FOTO PRINCIPAL: archivo foto_principal.png (misma carpeta que este archivo) -->
+  <div class="frame"><img src="foto-principal.jpg" alt="Foto principal" data-ph="Foto principal"></div>
+  <p class="hint">Toca la pantalla si aún no escuchas la música</p>
+</header>
+
+<div class="wrap">
+  <section class="reveal">
+    <h2>Su historia</h2>
+    <div class="orn">✦</div>
+    <div class="card">Fuiste una mujer fuerte, de manos trabajadoras y de corazón inmenso. Una mujer que, aun en medio de las dificultades, nunca dejó de luchar por los suyos. Su vida estuvo marcada por sacrificios, esfuerzos y, sobre todo, por ese amor incondicional con el que supo sacar adelante a sus hijos y cuidar de su familia.
+
+Quizás no siempre expresó su cariño con grandes palabras, pero lo hizo de la manera más hermosa: estando presente, preocupándose por los suyos, entregándolo todo y encontrando fuerzas incluso en los momentos más difíciles. En cada sacrificio dejó una lección; en cada consejo, una enseñanza; y en cada abrazo, un recuerdo que hoy guardamos con profundo cariño.
+
+Hoy, al recordarla, nos preguntamos: ¿qué queda de una persona cuando ya no podemos verla, escuchar su voz ni abrazarla?
+
+De Mamá Eugenia queda mucho más de lo que el tiempo puede llevarse. Queda su fortaleza en quienes aprendieron a luchar como ella, sus enseñanzas en quienes crecieron a su lado y su amor en cada uno de los corazones que tocó.
+
+Porque hay personas que nunca se marchan del todo. Permanecen en las historias que contamos, en las costumbres que heredamos, en los recuerdos que nos hacen sonreír y, especialmente, en ese amor que sigue acompañándonos aun cuando su presencia física ya no está.</div>
+  </section>
+
+  <section class="reveal">
+    <p class="quote">“Siempre permanecerás en las historias que contamos, en lo que nos enseñó y en el amor que dejó creciendo dentro de nosotros.”</p>
+  </section>
+
+  <section class="reveal">
+    <h2>Galería de recuerdos</h2>
+    <div class="orn">✦</div>
+    <div class="grid">
+      <!-- GALERIA: archivos foto_1.png ... foto_12.png (misma carpeta que este archivo) -->
+      <div class="polaroid"><img src="foto1.jpeg" alt="Foto 1" data-ph="Foto 1"></div>
+      <div class="polaroid"><img src="foto2.jpeg" alt="Foto 2" data-ph="Foto 2"></div>
+      <div class="polaroid"><img src="foto3.jpeg" alt="Foto 3" data-ph="Foto 3"></div>
+      <div class="polaroid"><img src="foto4.jpeg" alt="Foto 4" data-ph="Foto 4"></div>
+      <div class="polaroid"><img src="foto5.jpeg" alt="Foto 5" data-ph="Foto 5"></div>
+      <div class="polaroid"><img src="foto6.jpeg" alt="Foto 6" data-ph="Foto 6"></div>
+      <div class="polaroid"><img src="foto7.jpeg" alt="Foto 7" data-ph="Foto 7"></div>
+      <div class="polaroid"><img src="foto8.jpeg" alt="Foto 8" data-ph="Foto 8"></div>
+      <div class="polaroid"><img src="foto9.jpeg" alt="Foto 9" data-ph="Foto 9"></div>
+      <div class="polaroid"><img src="foto10.jpeg" alt="Foto 10" data-ph="Foto 10"></div>
+      <div class="polaroid"><img src="foto11.jpeg" alt="Foto 11" data-ph="Foto 11"></div>
+      <div class="polaroid"><img src="foto12.jpeg" alt="Foto 12" data-ph="Foto 12"></div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <span class="candle" aria-hidden="true"></span>
+    <h2>Un año de su partida</h2>
+    <div class="orn">✦</div>
+    <p class="msg">Ha transcurrido un año desde aquel día en que tuvimos que despedirnos de ti, y aunque el tiempo ha seguido su camino, hay ausencias que nunca dejan de sentirse. Nos hacen falta tu voz, tus palabras, tus consejos y esos pequeños momentos que hoy se han convertido en recuerdos invaluables.
+
+Ha sido un año de aprender a vivir con tu ausencia, pero también de descubrir que el amor verdadero no desaparece con la partida. Sigues presente en nuestras conversaciones, en nuestras reuniones familiares y en cada recuerdo que nos devuelve un poquito de tu compañía.
+
+Hoy te recordamos con nostalgia, pero también con inmensa gratitud por habernos regalado tanto de ti. El tiempo podrá pasar, pero siempre habrá un lugar en nuestros corazones donde seguirás estando.
+
+Un año sin ti, Mamá Eugenia, pero toda una vida llevándote en nosotros.</p>
+  </section>
+</div>
+
+<footer>
+  <div class="name">Eugenia Romero Huachaca</div>
+  <div>Siempre en nuestros corazones</div>
+</footer>
+
+<dialog id="photo-viewer" aria-label="Foto ampliada">
+  <button type="button" aria-label="Cerrar foto ampliada">&times;</button>
+  <img alt="">
+</dialog>
+
+
+<!-- MUSICA: archivo musica.mp3 (misma carpeta que este archivo) -->
+<audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+
+<script>
+(function(){
+  var p=document.getElementById('petals');
+  for(var i=0;i<16;i++){var s=document.createElement('i'),z=6+Math.random()*9;
+    s.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(14+Math.random()*16)+'s;animation-delay:'+(-Math.random()*20)+'s';p.appendChild(s);}
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    els.forEach(function(e){io.observe(e);});
+  }else{els.forEach(function(e){e.classList.add('in');});}
+
+  // Fotos que faltan: se muestra el marcador
+  document.querySelectorAll('img[data-ph]').forEach(function(img){
+    function ph(){var d=document.createElement('div');d.className='ph';d.textContent=img.getAttribute('data-ph');img.replaceWith(d);}
+    img.addEventListener('error',ph);
+    if(img.complete&&img.naturalWidth===0) ph();
+  });
+  var viewer=document.getElementById('photo-viewer'), enlarged=viewer.querySelector('img');
+  var closeViewer=viewer.querySelector('button');
+  document.querySelectorAll('img[data-ph]').forEach(function(img){
+    img.tabIndex=0;
+    img.setAttribute('role','button');
+    img.addEventListener('click',showPhoto);
+    img.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();showPhoto.call(img);}
+    });
+  });
+  function showPhoto(){
+    enlarged.src=this.currentSrc||this.src;
+    enlarged.alt=this.alt;
+    viewer.showModal();
+  }
+  closeViewer.addEventListener('click',function(){viewer.close();});
+  viewer.addEventListener('click',function(e){if(e.target===viewer)viewer.close();});
+  // Musica: intenta sonar sola; si el navegador lo bloquea, empieza con el primer toque
+  var bgm=document.getElementById('bgm'); bgm.volume=.6;
+  var events=['pointerdown','touchend','click','keydown'], playing=false;
+  function start(){
+    if(playing) return;
+    var r=bgm.play();
+    if(r&&r.then){r.then(function(){
+      playing=true;
+      events.forEach(function(e){document.removeEventListener(e,start);});
+      var h=document.querySelector('.hint'); if(h) h.style.display='none';
+    }).catch(function(){});}
+  }
+  events.forEach(function(e){document.addEventListener(e,start);});
+  start();
+})();
+</script>
+</body>
+</html>
